@@ -604,11 +604,6 @@ body{
   outline-offset: 3px;
 }
 
-.stockActions { display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin:28px 0 0; }
-.stockActions a { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:12px 20px; border:1px solid #da6262; border-radius:5px; color:#ffd7d7; font-size:16px; text-decoration:none; }
-.stockActions a:hover { background:#401313; }
-.stockActions a:focus-visible { outline:2px solid #fff; outline-offset:4px; }
-[hidden] { display:none !important; }
 </style>
 </head>
 
@@ -637,12 +632,14 @@ body{
 </section>
 
 <section class="intro">
-  <h2 class="introTitle">CUSTOM ORDERS ARE OPEN</h2>
+  <h2 class="introTitle">READY TO CLAIM</h2>
   <div class="introLine"></div>
 
   <p class="introText">
-    No ready-made rugs are currently in stock. I can create a custom rug for you,
-    and you can explore designs I have made before for inspiration.
+    These rugs have already been handcrafted by
+    <strong>NonFandomDesigns</strong>
+    and are ready to find their new home.
+    Every piece is handmade and available on a first-come basis.
   </p>
 </section>
 
@@ -653,11 +650,10 @@ body{
 <section class="inventory">
 
 <div class="inventoryHeading">
-  NO READY-TO-SHIP RUGS AT THE MOMENT
+  CURRENTLY AVAILABLE · READY TO SHIP
 </div>
 
 <div class="rugGrid" id="availableRugs"></div>
-<p class="stockActions"><a href="custom.html#request">Request a custom rug</a><a href="gallery.html">View past designs</a></p>
 
 </section>
 
@@ -666,8 +662,9 @@ body{
 <h2>SHIPPING</h2>
 
 <p>
-  Custom rugs are made to order. Your design, timing, and shipping details
-  will be confirmed with your quote before production begins.
+  Available rugs are sold on a first-come basis.
+  Because each piece is handmade, once a rug is sold
+  it may not become available again.
 </p>
 
 <p class="shipping">
@@ -679,9 +676,11 @@ body{
 
 </section>
 
-<!-- Mystery offers are paused while no finished rugs are in stock. -->
+<!-- =========================
+     MYSTERY RUGS
+========================= -->
 
-<section class="sectionIntro" hidden>
+<section class="sectionIntro">
 
 <h2 class="sectionTitle">MYSTERY RUG</h2>
 
@@ -1107,9 +1106,7 @@ const rugPaymentLinks = {
 const availableContainer =
   document.getElementById("availableRugs");
 
-// Keep the previous inventory as an archive; none is currently for sale.
-const readyToShipInStock = false;
-if (readyToShipInStock) availableRugs.forEach(rug => {
+availableRugs.forEach(rug => {
 
   const card = document.createElement("article");
   card.className = "rugCard";
