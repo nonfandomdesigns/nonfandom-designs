@@ -627,6 +627,11 @@ a {
   outline-offset: 3px;
 }
 
+.requestHelp { margin:20px 0 0; color:#d7baca; font-size:16px; line-height:1.7; }
+.requestHelp a { color:#ff9bc8; text-underline-offset:4px; }
+.formGroup input, .formGroup select, .formGroup textarea { font-size:16px; }
+.formGroup label { font-size:14px; }
+.formStatus { font-size:16px; }
 </style>
 </head>
 
@@ -732,6 +737,8 @@ a {
     Final pricing is based on the complexity,
     size, colors, and requirements of your rug.
   </div>
+
+  <p class="sectionIntro">No ready-made rugs are currently in stock, but custom orders are open. <a href="gallery.html" style="color:#ff9bc8;text-underline-offset:4px;">Browse past designs</a> for inspiration.</p>
 
   <div class="formBox">
 
@@ -888,6 +895,8 @@ a {
       </div>
 
     </form>
+
+    <p class="requestHelp">Prefer another way to get in touch? <a href="mailto:Nonfandomdesigns@yahoo.com?subject=Custom%20rug%20request">Email NonFandomDesigns</a> or <a href="https://www.instagram.com/nonfandomdesigns/" target="_blank" rel="noopener noreferrer">message on Instagram</a>. You can attach your reference image to your email.</p>
 
   </div>
 
@@ -1227,6 +1236,9 @@ form.addEventListener(
       "SENDING REQUEST...";
 
 
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+
     try {
 
       const formData =
@@ -1244,18 +1256,13 @@ form.addEventListener(
                 SUPABASE_PUBLISHABLE_KEY
             },
 
-            body: formData
+            body: formData,
+            signal: controller.signal
           }
         );
 
 
-      let result = {};
-
-      try {
-        result = await response.json();
-      } catch {
-        result = {};
-      }
+      const result = await response.json();
 
 
       if (!response.ok) {
@@ -1290,13 +1297,19 @@ form.addEventListener(
     } catch (error) {
 
       showStatus(
-        error.message ||
-        "We could not confirm your submission. Your details are still here; please try again.",
+        (error.name === "AbortError" || error instanceof TypeError || error instanceof SyntaxError)
+          ? "We could not confirm your request was sent. Your details are still here. Please try again, or use the email or Instagram links below."
+          : error.message || "Your request could not be sent. Your details are still here; please try again.",
         "error"
       );
 
+      if (window.turnstile && typeof window.turnstile.reset === "function") {
+        window.turnstile.reset();
+      }
+
     } finally {
 
+      clearTimeout(timeout);
       submitButton.disabled = false;
 
       submitButton.textContent =
