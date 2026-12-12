@@ -1911,6 +1911,7 @@ body:not(.hubActive) .landing {
   }
   .landing > .enter { bottom: max(14px, calc(env(safe-area-inset-bottom) + 8px)); padding: 10px 18px; font-size: 10px; }
 }
+.christmasLanding .landing > .petal { display: none; }
 .christmasDrift { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1925,7 +1926,7 @@ body:not(.hubActive) .landing {
   .christmasDrift span {
     position: absolute;
     left: var(--lane);
-    width: clamp(14px, 1.6vw, 23px);
+    width: clamp(18px, 2vw, 28px);
     aspect-ratio: 1;
     background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23bb8967%22%20d%3D%22M10%2017h4v5h-4z%22%2F%3E%3Cpath%20fill%3D%22%23559980%22%20d%3D%22m12%202%205%207h-2l4%206h-3l5%205H3l5-5H5l4-6H7z%22%2F%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2212%22%20r%3D%221%22%20fill%3D%22%23ffbfd3%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2217%22%20r%3D%221%22%20fill%3D%22%23ffd99f%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
     animation: christmasFall var(--duration) linear var(--delay) infinite;
@@ -1933,7 +1934,7 @@ body:not(.hubActive) .landing {
   .christmasDrift .hat { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22%23be4862%22%20d%3D%22M2%2018C4%2010%209%203%2015%204c4%200%206%204%207%209l-3%201-5-5%201%208z%22%2F%3E%3Cpath%20fill%3D%22%23ffecdf%22%20d%3D%22m3%2015%2013-1%201%205-15%202z%22%2F%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2214%22%20r%3D%222.6%22%20fill%3D%22%23ffecdf%22%2F%3E%3C%2Fsvg%3E"); }
   @keyframes christmasFall {
     0% { transform: translate(-3px, -100%) rotate(-9deg); opacity: 0; }
-    15%, 80% { opacity: .78; }
+    10%, 87% { opacity: .92; }
     50% { transform: translate(5px, calc(var(--app-height) * .31)) rotate(7deg); }
     100% { transform: translate(-2px, calc(var(--app-height) * .62)) rotate(-5deg); opacity: 0; }
   }
@@ -2014,8 +2015,14 @@ body:not(.hubActive) .landing {
   <div class="christmasDrift" aria-hidden="true">
     <span style="--lane: 4%; --duration: 17s; --delay: -4s"></span>
     <span class="hat" style="--lane: 90%; --duration: 19s; --delay: -12s"></span>
-    <span class="hat extra" style="--lane: 16%; --duration: 21s; --delay: -15s"></span>
-    <span class="extra" style="--lane: 80%; --duration: 18s; --delay: -6s"></span>
+    <span class="hat" style="--lane: 16%; --duration: 21s; --delay: -15s"></span>
+    <span style="--lane: 80%; --duration: 18s; --delay: -6s"></span>
+    <span class="hat" style="--lane: 3%; --duration: 22s; --delay: -16s"></span>
+    <span style="--lane: 92%; --duration: 20s; --delay: -5s"></span>
+    <span class="extra" style="--lane: 11%; --duration: 19s; --delay: -10s"></span>
+    <span class="hat extra" style="--lane: 24%; --duration: 18s; --delay: -2s"></span>
+    <span class="hat extra" style="--lane: 84%; --duration: 21s; --delay: -18s"></span>
+    <span class="extra" style="--lane: 73%; --duration: 23s; --delay: -14s"></span>
   </div>
 
   <div class="title">
